@@ -1,6 +1,6 @@
 # Polyduck Tech – Unternehmensseite
 
-Statische Single-File-Website (`index.html`), gehostet über GitHub Pages.
+Statische Website (`index.html` + `style.css`), gehostet über GitHub Pages. Keine externen Skripte, Schriften oder CDNs.
 
 ## Veröffentlichen
 
@@ -11,10 +11,10 @@ Statische Single-File-Website (`index.html`), gehostet über GitHub Pages.
 ## Vor dem Livegang erledigen
 
 - [ ] Impressum in `index.html` (Funktion `openLegalModal`) mit echten Daten füllen (Pflicht nach § 5 DDG)
-- [ ] Datenschutzerklärung vervollständigen (Hosting über GitHub Pages, Tailwind-CDN, Kontakt per E-Mail)
+- [ ] Datenschutzerklärung vervollständigen (Hosting über GitHub Pages, Kontakt per E-Mail)
 - [ ] `CONTACT_EMAIL` in `index.html` auf eine real existierende Adresse setzen
 - [ ] Checkout für den Starter Vault an Stripe/LemonSqueezy anbinden (aktuell Vorbestellung per E-Mail)
-- [ ] Optional: Tailwind lokal bauen und Schriften (Inter, JetBrains Mono) selbst hosten statt CDN
+- [ ] Optional: Schriften (Inter, JetBrains Mono) als Dateien im Repo selbst hosten (`@font-face` in `style.css`), sonst greifen Systemschriften
 
 ## Eigene Domain (später)
 
