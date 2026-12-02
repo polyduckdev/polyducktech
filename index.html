@@ -11,110 +11,6 @@
   <meta property="og:type" content="website" />
 
 
-  <style>
-    body {
-      background-color: #071324;
-      background-image:
-        radial-gradient(circle at 20% 0%, rgba(56, 232, 255, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.18) 0%, transparent 48%),
-        linear-gradient(to bottom, #0a1b33 0%, #050e1c 100%);
-      color: #f0f9ff;
-    }
-
-    .neu-card {
-      background: linear-gradient(145deg, #0d2442, #08172b);
-      border: 1px solid rgba(56, 232, 255, 0.12);
-      border-radius: 24px;
-      box-shadow: 10px 10px 26px #030912, -6px -6px 16px #123159, inset 0 1px 0 rgba(165, 243, 252, 0.1);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .neu-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 232, 255, 0.45);
-      box-shadow: 14px 14px 32px #02070f, -6px -6px 18px #153966, 0 0 28px rgba(14, 165, 233, 0.25);
-    }
-
-    .neu-inset {
-      background-color: #061120;
-      border: 1px solid rgba(56, 232, 255, 0.08);
-      border-radius: 16px;
-      box-shadow: inset 4px 4px 10px #030811, inset -3px -3px 8px #0f294a;
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #061120;
-      height: 6px;
-      border-radius: 9999px;
-      box-shadow: inset 2px 2px 5px #030811, inset -2px -2px 4px #112e52;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #ffffff;
-      border: 3px solid #00b4d8;
-      cursor: pointer;
-      box-shadow: 0 0 14px rgba(56, 232, 255, 0.9);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.18);
-      box-shadow: 0 0 20px rgba(56, 232, 255, 1);
-    }
-
-    /* Satisfying Spring, Scroll-Reveal & Micro-Interactions */
-    button, a {
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, color 0.2s ease;
-    }
-    button:active, a:active {
-      transform: scale(0.96);
-    }
-    .reveal-section {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-section.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    @keyframes modalPopIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .modal-panel {
-      animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .logo-float {
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
-    .demo-cursor::after {
-      content: '▋';
-      color: #38e8ff;
-      margin-left: 2px;
-      animation: blinkCursor 0.8s infinite;
-    }
-    @keyframes blinkCursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-  </style>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
@@ -156,6 +52,7 @@
         <a href="#roi-rechner" class="hover:text-white transition">ROI-Rechner</a>
         <a href="#pakete" class="hover:text-white transition">Preise &amp; Pakete</a>
         <a href="#faq" class="hover:text-white transition">FAQ</a>
+        <a href="ueber-uns.html" class="hover:text-white transition">Über uns</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -648,6 +545,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a href="https://github.com/SpellDevs/ki-implement-werkbank" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+        <a href="ueber-uns.html" class="hover:text-white transition">Über uns</a>
         <button onclick="openLegalModal('impressum')" class="hover:text-white transition cursor-pointer">Impressum</button>
         <button onclick="openLegalModal('datenschutz')" class="hover:text-white transition cursor-pointer">Datenschutz &amp; DSGVO</button>
       </div>
@@ -965,6 +863,8 @@
       selectDemoScenario('angebot', false);
       calcB2BROI();
       initScrollReveal();
+      if (location.hash === '#impressum') openLegalModal('impressum');
+      if (location.hash === '#datenschutz') openLegalModal('datenschutz');
     });
   </script>
 </body>
