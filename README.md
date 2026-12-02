@@ -10,9 +10,9 @@ Statische Website (`index.html`, `ueber-uns.html`, `style.css`, `site.js`), geho
 
 ## Vor dem Livegang erledigen
 
-- [ ] Impressum in `index.html` (Funktion `openLegalModal`) mit echten Daten füllen (Pflicht nach § 5 DDG)
+- [x] Impressum in `index.html` mit echten Daten gefüllt (Name, Anschrift, E-Mail, § 19 UStG)
 - [ ] Datenschutzerklärung vervollständigen (Hosting über GitHub Pages, Kontakt per E-Mail)
-- [ ] `CONTACT_EMAIL` in `index.html` auf eine real existierende Adresse setzen
+- [x] `CONTACT_EMAIL` gesetzt (vorerst Gmail; später eigene Domain-Adresse)
 - [ ] Checkout für den Starter Vault an Stripe/LemonSqueezy anbinden (aktuell Vorbestellung per E-Mail)
 - [ ] Optional: Schriften (Inter, JetBrains Mono) als Dateien im Repo selbst hosten (`@font-face` in `style.css`), sonst greifen Systemschriften
 
