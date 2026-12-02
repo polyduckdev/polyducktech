@@ -9,6 +9,7 @@
   <meta property="og:title" content="POLYDUCK TECH // Software-Studio, KI-Systeme &amp; Automatisierung" />
   <meta property="og:description" content="Maßgeschneiderte Software, DSGVO-konforme Firmen-KI und Automatisierung aus Deutschland." />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#071324" />
 
 
   <link rel="stylesheet" href="style.css" />
@@ -45,31 +46,69 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs font-mono text-slate-300">
-        <a href="#produkte" class="hover:text-white transition">Produkt-Ökosystem</a>
-        <a href="#kompetenzen" class="hover:text-white transition">Leistungen</a>
-        <a href="#demo" class="hover:text-white transition">KI-Werkbank Demo</a>
-        <a href="#roi-rechner" class="hover:text-white transition">ROI-Rechner</a>
-        <a href="#pakete" class="hover:text-white transition">Preise &amp; Pakete</a>
-        <a href="#faq" class="hover:text-white transition">FAQ</a>
-        <a href="ueber-uns.html" class="hover:text-white transition">Über uns</a>
+      <nav class="hidden xl:flex items-center gap-6 text-xs font-mono text-slate-300">
+        <a href="#produkte" class="nav-link hover:text-white transition">Produkt-Ökosystem</a>
+        <a href="#kompetenzen" class="nav-link hover:text-white transition">Leistungen</a>
+        <a href="#demo" class="nav-link hover:text-white transition">KI-Werkbank Demo</a>
+        <a href="#roi-rechner" class="nav-link hover:text-white transition">ROI-Rechner</a>
+        <a href="#pakete" class="nav-link hover:text-white transition">Preise &amp; Pakete</a>
+        <a href="#faq" class="nav-link hover:text-white transition">FAQ</a>
+        <a href="ueber-uns.html" class="nav-link hover:text-white transition">Über uns</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="#produkte" class="hidden sm:inline-flex px-3.5 py-2 text-xs font-mono text-cyan-200 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 rounded-full transition">
-          Alle Lösungen (4)
-        </a>
-        <button onclick="openBookingModal('Allgemeines Beratungsgespräch // Polyduck Tech')" class="px-4 py-2 text-xs font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 rounded-full shadow-[0_0_20px_rgba(56,232,255,0.4)] transition cursor-pointer">
+        <button onclick="openBookingModal('Allgemeines Beratungsgespräch // Polyduck Tech')" class="hidden sm:inline-flex px-4 py-2 text-xs font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 btn-3d rounded-full shadow-[0_0_20px_rgba(56,232,255,0.4)] transition cursor-pointer">
           Projekt anfragen
         </button>
+        <button id="menu-btn" class="menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-nav"><span class="menu-bars"></span></button>
       </div>
     </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Hauptmenü">
+      <a href="#produkte">Produkt-Ökosystem</a>
+      <a href="#kompetenzen">Leistungen</a>
+      <a href="#demo">KI-Werkbank Demo</a>
+      <a href="#roi-rechner">ROI-Rechner</a>
+      <a href="#pakete">Preise &amp; Pakete</a>
+      <a href="#faq">FAQ</a>
+      <a href="ueber-uns.html">Über uns</a>
+      <button onclick="openBookingModal('Allgemeines Beratungsgespräch // Polyduck Tech')" class="mobile-nav-cta btn-3d">Projekt anfragen</button>
+    </nav>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-20">
 
     <!-- 1. HERO SECTION (ALLGEMEINE UNTERNEHMENSSEITE) -->
-    <section class="text-center max-w-4xl mx-auto space-y-6">
+    <section class="relative text-center max-w-4xl mx-auto space-y-6">
+      <div class="hero-fx" aria-hidden="true"><div class="hero-glow"></div><div class="floor-grid"></div></div>
+      <div class="cube-wrap" aria-hidden="true">
+        <div class="cube-shadow"></div>
+        <div class="cube-tilt">
+          <div class="ring ring-a"></div>
+          <div class="ring ring-b"></div>
+          <div class="cube">
+            <div class="cube-face f-front"><svg  viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Polyduck Tech Logo">
+            <defs>
+              <linearGradient id="pdLogoGradCube" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#67e8f9" />
+                <stop offset="50%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#1e3a8a" />
+              </linearGradient>
+            </defs>
+            <path d="M12 29C12 39.5 19.5 48 31 48H37C44.5 48 49 43 49 36.5C49 31.5 45.5 28 42.5 26C44.2 23.8 45 21 44.5 18C43.5 12.2 38.2 9 32.5 9.5C27.2 10 23.5 14 23.5 19.2C23.5 21.8 24.5 24 25.8 25.6C21.2 25.5 16.5 22.8 14.5 18.5C13 21.5 12 25 12 29Z" fill="url(#pdLogoGradCube)" stroke="#bae6fd" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M44 21.5C48.5 21.5 54 22.2 55.5 24.2C56.5 25.5 54.5 27.5 49.5 27.5C46.2 27.5 43.8 26.5 42.5 25.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M31 13.5L28 17.5V26.5L32.5 31V44" stroke="#e0f2fe" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="31" cy="13.5" r="1.8" fill="#ffffff"/>
+            <circle cx="32.5" cy="44" r="1.8" fill="#67e8f9"/>
+          </svg></div>
+            <div class="cube-face f-back">KI</div>
+            <div class="cube-face f-right">n8n</div>
+            <div class="cube-face f-left">RAG</div>
+            <div class="cube-face f-top">EU</div>
+            <div class="cube-face f-bottom">API</div>
+          </div>
+        </div>
+      </div>
+
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-cyan-400/35 text-xs font-mono text-cyan-200">
         <span class="w-2 h-2 rounded-full bg-teal-300 animate-pulse"></span>
         <span>SOFTWARE-STUDIO &bull; KI-ENGINEERING &bull; DIGITALE WERKZEUGE</span>
@@ -84,7 +123,7 @@
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-        <a href="#produkte" class="px-6 py-3.5 text-sm font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 rounded-full shadow-[0_0_25px_rgba(56,232,255,0.45)] transition">
+        <a href="#produkte" class="px-6 py-3.5 text-sm font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 btn-3d rounded-full shadow-[0_0_25px_rgba(56,232,255,0.45)] transition">
           Unsere Produkte entdecken &darr;
         </a>
         <button onclick="openBookingModal('Individuelles Software- oder KI-Projekt')" class="px-6 py-3.5 text-sm font-mono font-semibold text-sky-100 bg-sky-400/10 hover:bg-sky-400/20 border border-cyan-400/25 rounded-full transition cursor-pointer">
@@ -253,11 +292,11 @@
 
     <!-- 3. INTERACTIVE SANDBOX PREVIEW (KI-IMPLEMENT-WERKBANK) -->
     <section id="spotlight" class="neu-card p-6 sm:p-8 space-y-6 border border-cyan-400/20">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-4">
-        <div>
-          <span class="text-xs font-mono text-amber-300 uppercase">// PRODUKT-SPOTLIGHT: KI-IMPLEMENT-WERKBANK</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Live-Vorschau: So arbeitet unsere B2B-Firmen-KI</h2>
-        </div>
+      <div class="border-b border-white/5 pb-4">
+        <span class="text-xs font-mono text-amber-300 uppercase">// PRODUKT-SPOTLIGHT: KI-IMPLEMENT-WERKBANK</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Live-Vorschau: So arbeitet unsere B2B-Firmen-KI</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-center">
         <div class="neu-inset p-4">
           <div class="text-xl sm:text-2xl font-bold text-violet-300">14 Tage</div>
           <div class="text-[11px] text-slate-400 mt-1">VON KICKOFF BIS LIVEGANG</div>
@@ -493,7 +532,7 @@
               <li>&#10003; Monatliche Pflege, Modell-Updates &amp; SLA-Support</li>
             </ul>
           </div>
-          <button onclick="openBookingModal('KI-Implement-Werkbank Enterprise (4.500 €)')" class="w-full py-3.5 px-4 text-xs font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 rounded-full shadow-[0_0_20px_rgba(56,232,255,0.4)] transition cursor-pointer">
+          <button onclick="openBookingModal('KI-Implement-Werkbank Enterprise (4.500 €)')" class="w-full py-3.5 px-4 text-xs font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 btn-3d rounded-full shadow-[0_0_20px_rgba(56,232,255,0.4)] transition cursor-pointer">
             Unverbindliches Angebot anfordern &rarr;
           </button>
         </div>
@@ -868,5 +907,6 @@
       if (location.hash === '#datenschutz') openLegalModal('datenschutz');
     });
   </script>
+  <script src="site.js" defer></script>
 </body>
 </html>

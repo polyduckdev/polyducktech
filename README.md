@@ -1,6 +1,6 @@
 # Polyduck Tech – Unternehmensseite
 
-Statische Website (`index.html` + `style.css`), gehostet über GitHub Pages. Keine externen Skripte, Schriften oder CDNs.
+Statische Website (`index.html`, `ueber-uns.html`, `style.css`, `site.js`), gehostet über GitHub Pages. Keine externen Skripte, Schriften oder CDNs.
 
 ## Veröffentlichen
 
