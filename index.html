@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="de" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLYDUCK TECH // Software-Studio, KI-Systeme &amp; Automatisierung</title>
+  <meta name="description" content="Polyduck Tech: Wir entwickeln maßgeschneiderte Software, DSGVO-konforme Firmen-KI (KI-Implement-Werkbank), Notion-Templates, ein Rechnungsprogramm und digitale Workflow-Systeme." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071324'/%3E%3Cpath d='M12 29C12 39.5 19.5 48 31 48H37C44.5 48 49 43 49 36.5C49 31.5 45.5 28 42.5 26C44.2 23.8 45 21 44.5 18C43.5 12.2 38.2 9 32.5 9.5C27.2 10 23.5 14 23.5 19.2C23.5 21.8 24.5 24 25.8 25.6C21.2 25.5 16.5 22.8 14.5 18.5C13 21.5 12 25 12 29Z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="POLYDUCK TECH // Software-Studio, KI-Systeme &amp; Automatisierung" />
+  <meta property="og:description" content="Maßgeschneiderte Software, DSGVO-konforme Firmen-KI und Automatisierung aus Deutschland." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'Cascadia Mono', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #071324;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(56, 232, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.18) 0%, transparent 48%),
+        linear-gradient(to bottom, #0a1b33 0%, #050e1c 100%);
+      color: #f0f9ff;
+    }
+
+    .neu-card {
+      background: linear-gradient(145deg, #0d2442, #08172b);
+      border: 1px solid rgba(56, 232, 255, 0.12);
+      border-radius: 24px;
+      box-shadow: 10px 10px 26px #030912, -6px -6px 16px #123159, inset 0 1px 0 rgba(165, 243, 252, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .neu-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 232, 255, 0.45);
+      box-shadow: 14px 14px 32px #02070f, -6px -6px 18px #153966, 0 0 28px rgba(14, 165, 233, 0.25);
+    }
+
+    .neu-inset {
+      background-color: #061120;
+      border: 1px solid rgba(56, 232, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: inset 4px 4px 10px #030811, inset -3px -3px 8px #0f294a;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #061120;
+      height: 6px;
+      border-radius: 9999px;
+      box-shadow: inset 2px 2px 5px #030811, inset -2px -2px 4px #112e52;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #00b4d8;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(56, 232, 255, 0.9);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+      box-shadow: 0 0 20px rgba(56, 232, 255, 1);
+    }
+
+    /* Satisfying Spring, Scroll-Reveal & Micro-Interactions */
+    button, a {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, color 0.2s ease;
+    }
+    button:active, a:active {
+      transform: scale(0.96);
+    }
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-panel {
+      animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .logo-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    .demo-cursor::after {
+      content: '▋';
+      color: #38e8ff;
+      margin-left: 2px;
+      animation: blinkCursor 0.8s infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 opacity-0 translate-y-3 pointer-events-none max-w-sm w-full bg-[#0a1e38]/95 border border-cyan-400/50 text-cyan-200 px-4 py-3 rounded-2xl text-xs font-mono shadow-2xl backdrop-blur-md transition-all duration-300"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-[#071324]/88 backdrop-blur-md border-b border-cyan-400/10 px-4 sm:px-6 py-3.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Polyduck Tech SVG Logo -->
+        <div class="logo-float w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-900/40 border border-cyan-400/40 flex items-center justify-center shadow-[0_0_18px_rgba(34,211,238,0.28)] group-hover:scale-105 transition">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Polyduck Tech Logo">
+            <defs>
+              <linearGradient id="pdLogoGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#67e8f9" />
+                <stop offset="50%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#1e3a8a" />
+              </linearGradient>
+            </defs>
+            <path d="M12 29C12 39.5 19.5 48 31 48H37C44.5 48 49 43 49 36.5C49 31.5 45.5 28 42.5 26C44.2 23.8 45 21 44.5 18C43.5 12.2 38.2 9 32.5 9.5C27.2 10 23.5 14 23.5 19.2C23.5 21.8 24.5 24 25.8 25.6C21.2 25.5 16.5 22.8 14.5 18.5C13 21.5 12 25 12 29Z" fill="url(#pdLogoGrad)" stroke="#bae6fd" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M44 21.5C48.5 21.5 54 22.2 55.5 24.2C56.5 25.5 54.5 27.5 49.5 27.5C46.2 27.5 43.8 26.5 42.5 25.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M31 13.5L28 17.5V26.5L32.5 31V44" stroke="#e0f2fe" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="31" cy="13.5" r="1.8" fill="#ffffff"/>
+            <circle cx="32.5" cy="44" r="1.8" fill="#67e8f9"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-mono font-bold text-base tracking-wider text-white block leading-none">POLYDUCK TECH</span>
+          <span class="text-[10px] font-mono text-cyan-300 tracking-widest">AI SYSTEMS &amp; WORKFLOWS</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-mono text-slate-300">
+        <a href="#produkte" class="hover:text-white transition">Produkt-Ökosystem</a>
+        <a href="#kompetenzen" class="hover:text-white transition">Leistungen</a>
+        <a href="#demo" class="hover:text-white transition">KI-Werkbank Demo</a>
+        <a href="#roi-rechner" class="hover:text-white transition">ROI-Rechner</a>
+        <a href="#pakete" class="hover:text-white transition">Preise &amp; Pakete</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#produkte" class="hidden sm:inline-flex px-3.5 py-2 text-xs font-mono text-cyan-200 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 rounded-full transition">
+          Alle Lösungen (4)
+        </a>
+        <button onclick="openBookingModal('Allgemeines Beratungsgespräch // Polyduck Tech')" class="px-4 py-2 text-xs font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 rounded-full shadow-[0_0_20px_rgba(56,232,255,0.4)] transition cursor-pointer">
+          Projekt anfragen
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-20">
+
+    <!-- 1. HERO SECTION (ALLGEMEINE UNTERNEHMENSSEITE) -->
+    <section class="text-center max-w-4xl mx-auto space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-cyan-400/35 text-xs font-mono text-cyan-200">
+        <span class="w-2 h-2 rounded-full bg-teal-300 animate-pulse"></span>
+        <span>SOFTWARE-STUDIO &bull; KI-ENGINEERING &bull; DIGITALE WERKZEUGE</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
+        Wir bauen digitale Systeme, die <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-sky-400 to-teal-300">Arbeit abnehmen und skalieren.</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-sky-100/80 max-w-2xl mx-auto leading-relaxed">
+        <strong class="text-white">Polyduck Tech</strong> entwickelt schlanke Business-Software, automatisierte Workflows, Notion-Templates, ein Rechnungsprogramm und DSGVO-konforme KI-Lösungen – von unserer <strong class="text-cyan-200">KI-Implement-Werkbank</strong> für Unternehmen bis hin zu spezialisierten Produktivitäts-Tools.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+        <a href="#produkte" class="px-6 py-3.5 text-sm font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 rounded-full shadow-[0_0_25px_rgba(56,232,255,0.45)] transition">
+          Unsere Produkte entdecken &darr;
+        </a>
+        <button onclick="openBookingModal('Individuelles Software- oder KI-Projekt')" class="px-6 py-3.5 text-sm font-mono font-semibold text-sky-100 bg-sky-400/10 hover:bg-sky-400/20 border border-cyan-400/25 rounded-full transition cursor-pointer">
+          Unverbindlich sprechen &rarr;
+        </button>
+      </div>
+
+      <!-- Trust & Company Metrics Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-8 font-mono">
+        <div class="neu-inset p-4">
+          <div class="text-xl sm:text-2xl font-bold text-cyan-300">4 Lösungen</div>
+          <div class="text-[11px] text-slate-400 mt-1">KI, WORKFLOWS, NOTION &amp; RECHNUNG</div>
+        </div>
+        <div class="neu-inset p-4">
+          <div class="text-xl sm:text-2xl font-bold text-violet-300">100 % EU</div>
+          <div class="text-[11px] text-slate-400 mt-1">DSGVO &amp; DATENHOHEIT</div>
+        </div>
+        <div class="neu-inset p-4">
+          <div class="text-xl sm:text-2xl font-bold text-emerald-300">14 Tage</div>
+          <div class="text-[11px] text-slate-400 mt-1">SCHNELLES B2B-DEPLOYMENT</div>
+        </div>
+        <div class="neu-inset p-4">
+          <div class="text-xl sm:text-2xl font-bold text-amber-300">Custom Dev</div>
+          <div class="text-[11px] text-slate-400 mt-1">MASSGESCHNEIDERTE LÖSUNGEN</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. POLYDUCK PRODUKT-ÖKOSYSTEM (ALLE PRODUKTE AUF EINEN BLICK) -->
+    <section id="produkte" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-mono text-cyan-300 uppercase tracking-widest">// POLYDUCK PRODUKT-PORTFOLIO</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Unsere Software- &amp; Automatisierungs-Lösungen</h2>
+        <p class="text-sm text-slate-400">Die KI-Implement-Werkbank ist unser Flagship für den Mittelstand – ergänzt durch fertige Automatisierungs-Workflows, Notion-Templates und ein eigenes Rechnungsprogramm.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Product 1: Flagship B2B -->
+        <article class="neu-card p-6 sm:p-7 flex flex-col justify-between space-y-5 border-2 border-cyan-300/50 relative">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 text-[10px] font-mono font-bold rounded-full bg-gradient-to-r from-sky-500 via-cyan-400 to-teal-300 text-[#04101f]">FLAGSHIP B2B PRODUKT</span>
+              <span class="text-xs font-mono text-cyan-300">ENTERPRISE &amp; TEAMS</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">KI-Implement-Werkbank</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Schlüsselfertige, DSGVO-konforme Firmen-KI für den Mittelstand: interne Dokumentensuche (RAG), eigene KI-Assistenten und ERP-/DATEV-Anbindungen auf deutschen Servern oder On-Premise.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-cyan-200">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/20">Private RAG-Suche</span>
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/20">Docker / On-Premise</span>
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-400/20">AVV &amp; EU-AI-Act</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <a href="#demo" class="text-xs font-mono font-bold text-cyan-300 hover:text-white transition">Live-Demo testen &darr;</a>
+            <a href="#pakete" class="px-4 py-2 text-xs font-mono font-bold text-[#04101f] bg-cyan-300 hover:bg-cyan-200 rounded-full transition">Pakete ansehen &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Product 2: AI Workflow Vault -->
+        <article class="neu-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 text-[10px] font-mono rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">AUTOMATION VAULT</span>
+              <span class="text-xs font-mono text-emerald-300">SOFORT-DOWNLOAD</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Polyduck AI Workflow Vault</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Fertig konfigurierte n8n- und Make-Automatisierungen zum Direkt-Import: Rechnungs-OCR, automatisierte Lead-Qualifizierung, Content-Pipelines und E-Mail-Assistenten inklusive Video-Anleitung.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-emerald-200">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-400/20">n8n &amp; Make JSONs</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-400/20">Video-Setup</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-400/20">Ab 49 €</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <span class="text-xs font-mono text-slate-400">Einmalzahlung</span>
+            <button onclick="openCheckoutModal('Polyduck AI Starter Vault', '49 € (Einmalig)')" class="px-4 py-2 text-xs font-mono font-semibold text-emerald-200 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 rounded-full transition cursor-pointer">Starter Vault (49 €) &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Product 3: Notion Templates (Abo) -->
+        <article class="neu-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 text-[10px] font-mono rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">NOTION TEMPLATES</span>
+              <span class="text-xs font-mono text-slate-400">FÜR ALLE &bull; ABO</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Polyduck Notion-Templates</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Anpassbare Notion-Templates und visuelle Mindmaps für Projekte, Wissensmanagement und Content-Planung. Im Abo erhältst du jeden Monat neue Templates plus laufende Updates der bestehenden Vorlagen.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-amber-200">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/20">Frei anpassbar</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/20">Monatlich neue Templates</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/20">Updates inklusive</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <span class="text-xs font-mono text-slate-400">Abo-Modell &bull; bald verfügbar</span>
+            <button onclick="openBookingModal('Notion-Templates // Interesse anmelden')" class="px-4 py-2 text-xs font-mono font-semibold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 rounded-full transition cursor-pointer">Interesse anmelden &rarr;</button>
+          </div>
+        </article>
+
+        <!-- Product 4: Rechnungsprogramm -->
+        <article class="neu-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 text-[10px] font-mono rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/30">RECHNUNGSPROGRAMM</span>
+              <span class="text-xs font-mono text-slate-400">SELBSTSTÄNDIGE &amp; KMU</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Polyduck Rechnungsprogramm</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Schlankes Rechnungsprogramm für Selbstständige und kleine Unternehmen: Rechnungen schreiben, Kunden verwalten und offene Posten im Blick behalten &ndash; ohne überladene Buchhaltungssoftware.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-violet-200">
+              <span class="px-2.5 py-1 rounded-lg bg-violet-500/10 border border-violet-400/20">Rechnungen &amp; Kunden</span>
+              <span class="px-2.5 py-1 rounded-lg bg-violet-500/10 border border-violet-400/20">Offene Posten</span>
+              <span class="px-2.5 py-1 rounded-lg bg-violet-500/10 border border-violet-400/20">Made in Germany</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <span class="text-xs font-mono text-slate-400">In Entwicklung</span>
+            <button onclick="openBookingModal('Rechnungsprogramm // Interesse anmelden')" class="px-4 py-2 text-xs font-mono font-semibold text-violet-200 bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/35 rounded-full transition cursor-pointer">Interesse anmelden &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2B. WAS POLYDUCK TECH AUSMACHT (KOMPETENZEN) -->
+    <section id="kompetenzen" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-mono text-cyan-300 uppercase tracking-widest">// UNSERE ARBEITSWEISE</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Pragmatische Technologie statt Buzzword-Folien</h2>
+        <p class="text-sm text-slate-400">Egal ob fertiges Produkt oder individuelle Entwicklung: Jede Lösung von Polyduck Tech folgt drei Prinzipien.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="neu-card p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 font-mono font-bold">01</div>
+          <h3 class="text-lg font-bold text-white">Messbarer Zeit- &amp; Kostenvorteil</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Wir automatisieren wiederkehrende Aufgaben in Vertrieb, Buchhaltung und Wissensarbeit – damit Ihr Team sich auf Wertschöpfung konzentriert.
+          </p>
+        </div>
+
+        <div class="neu-card p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-300 font-mono font-bold">02</div>
+          <h3 class="text-lg font-bold text-white">Modulare &amp; offene Architektur</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Kein Vendor-Lock-in: Unsere Systeme basieren auf Docker, n8n, modernen Web-Standards und transparenten Schnittstellen zu Ihrer bestehenden IT.
+          </p>
+        </div>
+
+        <div class="neu-card p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 font-mono font-bold">03</div>
+          <h3 class="text-lg font-bold text-white">Datenschutz ab Zeile 1</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            EU-Hosting (Hetzner / Azure Frankfurt) oder On-Premise-Betrieb bei Ihnen vor Ort – inklusive AVV-Dokumentation nach DSGVO.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SANDBOX PREVIEW (KI-IMPLEMENT-WERKBANK) -->
+    <section id="spotlight" class="neu-card p-6 sm:p-8 space-y-6 border border-cyan-400/20">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-4">
+        <div>
+          <span class="text-xs font-mono text-amber-300 uppercase">// PRODUKT-SPOTLIGHT: KI-IMPLEMENT-WERKBANK</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Live-Vorschau: So arbeitet unsere B2B-Firmen-KI</h2>
+        </div>
+        <div class="neu-inset p-4">
+          <div class="text-xl sm:text-2xl font-bold text-violet-300">14 Tage</div>
+          <div class="text-[11px] text-slate-400 mt-1">VON KICKOFF BIS LIVEGANG</div>
+        </div>
+        <div class="neu-inset p-4">
+          <div class="text-xl sm:text-2xl font-bold text-emerald-300">-65 %</div>
+          <div class="text-[11px] text-slate-400 mt-1">WENIGER SUCH- &amp; ROUTINEZEIT</div>
+        </div>
+        <div class="neu-inset p-4">
+          <div class="text-xl sm:text-2xl font-bold text-amber-300">AVV &amp; DSGVO</div>
+          <div class="text-[11px] text-slate-400 mt-1">INKL. EU-AI-ACT DOKU</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROBLEM -> SOLUTION GRID -->
+    <section id="loesungen" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-mono text-cyan-300 uppercase tracking-widest">// WARUM POLYDUCK TECH</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Schluss mit unkontrollierten ChatGPT-Tabs im Team</h2>
+        <p class="text-sm text-slate-400">Wir ersetzen unsichere Einzellösungen durch eine zentrale, prüfbare KI-Werkbank.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="neu-card p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 font-mono font-bold">01</div>
+          <h3 class="text-lg font-bold text-white">Interne Firmensuche (RAG)</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Mitarbeiter fragen Handbücher, PDFs, Angebote und SOPs in natürlicher Sprache ab – mit exakten Quellenangaben aus Ihren eigenen Dokumenten.
+          </p>
+        </div>
+
+        <div class="neu-card p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-300 font-mono font-bold">02</div>
+          <h3 class="text-lg font-bold text-white">n8n &amp; Make Prozess-Autopilot</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Automatische Rechnungs-Extraktion, E-Mail-Vorqualifizierung, CRM-Anreicherung und Angebotsentwürfe laufen 24/7 im Hintergrund.
+          </p>
+        </div>
+
+        <div class="neu-card p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 font-mono font-bold">03</div>
+          <h3 class="text-lg font-bold text-white">Volle Datenhoheit &amp; Docker</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Deployment auf deutschen Servern (Hetzner / Azure Frankfurt) oder direkt On-Premise bei Ihnen. Keine Weitergabe Ihrer Daten zum Modell-Training.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SANDBOX PREVIEW (KI-IMPLEMENT-WERKBANK) -->
+    <section id="demo" class="neu-card p-6 sm:p-8 space-y-6 border border-cyan-400/20">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-4">
+        <div>
+          <span class="text-xs font-mono text-amber-300 uppercase">// INTERAKTIVE VORSCHAU: KI-IMPLEMENT-WERKBANK</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Testen Sie, wie Ihre Firmen-KI arbeitet</h2>
+        </div>
+        <a href="https://github.com/SpellDevs/ki-implement-werkbank" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 text-xs font-mono bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 rounded-full transition">
+          Open-Source Kern auf GitHub &nearr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="text-xs font-mono text-slate-400 mb-2">BEISPIEL-ANWENDUNGSFALL WÄHLEN:</div>
+          <button onclick="selectDemoScenario('angebot')" id="demo-btn-angebot" class="demo-tab w-full text-left neu-inset p-3.5 border border-violet-400/50 cursor-pointer transition">
+            <div class="text-xs font-mono font-bold text-violet-300">USE CASE 1 // VERTRIEB &amp; HANDWERK</div>
+            <div class="text-sm font-semibold text-white mt-0.5">Angebotsentwurf aus Kunden-E-Mail + Preisliste</div>
+          </button>
+          <button onclick="selectDemoScenario('sop')" id="demo-btn-sop" class="demo-tab w-full text-left neu-inset p-3.5 cursor-pointer transition">
+            <div class="text-xs font-mono font-bold text-cyan-300">USE CASE 2 // WISSENSMANAGEMENT (RAG)</div>
+            <div class="text-sm font-semibold text-white mt-0.5">Interne Richtlinien &amp; ISO-Handbuch abfragen</div>
+          </button>
+          <button onclick="selectDemoScenario('rechnung')" id="demo-btn-rechnung" class="demo-tab w-full text-left neu-inset p-3.5 cursor-pointer transition">
+            <div class="text-xs font-mono font-bold text-emerald-300">USE CASE 3 // BUCHHALTUNG &amp; N8N</div>
+            <div class="text-sm font-semibold text-white mt-0.5">Eingangsrechnungen prüfen &amp; DATEV-vorbereiten</div>
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 neu-inset p-5 font-mono text-xs space-y-4">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 border-b border-white/5 pb-2">
+            <span>WERKBANK-RAG ENGINE (EU-SERVER FRANKFURT)</span>
+            <span class="text-emerald-400">&bull; DSGVO-MODUS AKTIV</span>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-500 mb-1">MITARBEITER-ANFRAGE:</div>
+            <div id="demo-prompt" class="p-3 rounded-xl bg-white/[0.03] text-cyan-200 leading-relaxed"></div>
+          </div>
+          <div>
+            <div class="text-[10px] text-slate-500 mb-1">ANTWORT DER FIRMEN-KI (INKL. QUELLENBELEG):</div>
+            <div id="demo-response" class="p-3.5 rounded-xl bg-violet-500/10 border border-violet-400/25 text-slate-100 leading-relaxed whitespace-pre-line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE B2B ROI CALCULATOR -->
+    <section id="roi-rechner" class="neu-card p-6 sm:p-8 space-y-6">
+      <div class="border-b border-white/5 pb-4">
+        <span class="text-xs font-mono text-emerald-300 uppercase">// WIRTSCHAFTLICHKEITS-CHECK</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Wie viel spart Ihr Unternehmen durch KI-Automatisierung?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="neu-inset p-4 space-y-2">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-slate-300">Anzahl Mitarbeiter mit Büro-/Wissensarbeit</span>
+              <span id="roi-emp-val" class="text-cyan-300 font-bold">15 Mitarbeiter</span>
+            </div>
+            <input id="roi-emp" type="range" min="3" max="100" step="1" value="15" oninput="calcB2BROI()" class="w-full" />
+          </div>
+
+          <div class="neu-inset p-4 space-y-2">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-slate-300">Zeitersparnis pro Mitarbeiter &amp; Woche</span>
+              <span id="roi-hrs-val" class="text-violet-300 font-bold">3,5 Stunden / Woche</span>
+            </div>
+            <input id="roi-hrs" type="range" min="1" max="10" step="0.5" value="3.5" oninput="calcB2BROI()" class="w-full" />
+          </div>
+
+          <div class="neu-inset p-4 space-y-2">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-slate-300">Durchschnittlicher interner Stundensatz</span>
+              <span id="roi-rate-val" class="text-amber-300 font-bold">55 € / Stunde</span>
+            </div>
+            <input id="roi-rate" type="range" min="30" max="120" step="5" value="55" oninput="calcB2BROI()" class="w-full" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 neu-inset p-6 text-center space-y-4 border border-emerald-400/25">
+          <div class="text-xs font-mono text-slate-400 uppercase">MONATLICHE WERTSCHÖPFUNG / ERSPARNIS</div>
+          <div id="roi-monthly-save" class="text-3xl sm:text-4xl font-extrabold text-emerald-300 font-mono">12.431 €</div>
+          <div class="text-xs font-mono text-slate-300">
+            Entspricht <strong id="roi-yearly-save" class="text-white">149.175 € / Jahr</strong> gewonnener Kapazität
+          </div>
+          <div class="pt-2">
+            <button onclick="openBookingModal('Individuelle ROI-Analyse & Demo')" class="w-full py-3 px-4 text-xs font-mono font-bold text-[#04101f] bg-emerald-400 hover:bg-emerald-300 rounded-full transition cursor-pointer">
+              Potenzial im Erstgespräch prüfen &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRICING PACKAGES (B2B + SELF-SERVE STARTER VAULT) -->
+    <section id="pakete" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="text-xs font-mono text-violet-300 uppercase tracking-widest">// EINSTIEG IN DIE POLYDUCK-WELT</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Von Selbst-Starter-Toolkits bis zur Enterprise-KI</h2>
+        <p class="text-sm text-slate-400">Wählen Sie zwischen fertigen digitalen Workflow-Paketen oder der schlüsselfertigen KI-Implement-Werkbank für Ihr Unternehmen.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Tier 1: Digital Product / Starter Vault -->
+        <div id="starter-vault" class="neu-card p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 text-[11px] font-mono rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">SELF-SERVE // DIGITAL</span>
+              <span class="text-xs font-mono text-slate-400">SOFORT-DOWNLOAD</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Polyduck AI Starter Vault</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-extrabold text-white font-mono">49 €</span>
+              <span class="text-xs font-mono text-slate-400">einmalig (inkl. MwSt.)</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Ideal für Gründer, Freelancer &amp; Tech-Teams: Sofort importierbare KI-Workflows und Wissens-Systeme zum Selbst-Einrichten.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 font-mono pt-2 border-t border-white/5">
+              <li>&#10003; 3 produktive n8n / Make JSON-Workflows</li>
+              <li>&#10003; Second-Brain Mindmap &amp; Prompt-System</li>
+              <li>&#10003; Schritt-für-Schritt Video-Setup (15 Min.)</li>
+              <li>&#10003; Lebenslange Updates der Vorlagen</li>
+            </ul>
+          </div>
+          <button onclick="openCheckoutModal('Polyduck AI Starter Vault', '49 € (Einmalig)')" class="w-full py-3 px-4 text-xs font-mono font-bold text-cyan-200 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 rounded-full transition cursor-pointer">
+            Starter Vault sichern (49 €) &rarr;
+          </button>
+        </div>
+
+        <!-- Tier 2: Team License -->
+        <div class="neu-card p-6 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 text-[11px] font-mono rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">KLEINES TEAM</span>
+              <span class="text-xs font-mono text-slate-400">BIS 15 NUTZER</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Team-Edition</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-extrabold text-white font-mono">1.490 €</span>
+              <span class="text-xs font-mono text-slate-400">einmalig (+ opt. SLA)</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Schneller Einstieg für Agenturen, Kanzleien und kleine Teams, die eine sichere Docker-Installation der Werkbank benötigen.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 font-mono pt-2 border-t border-white/5">
+              <li>&#10003; Docker-Installation auf Ihrem EU-VPS</li>
+              <li>&#10003; Standard-RAG für Firmendokumente</li>
+              <li>&#10003; 2 Stunden Admin- &amp; Team-Onboarding</li>
+              <li>&#10003; Optionales Wartungspaket (850 €/mo)</li>
+            </ul>
+          </div>
+          <button onclick="openBookingModal('Team-Edition Setup (1.490 €)')" class="w-full py-3 px-4 text-xs font-mono font-bold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 rounded-full transition cursor-pointer">
+            Team-Setup anfragen &rarr;
+          </button>
+        </div>
+
+        <!-- Tier 3: Flagship B2B Enterprise -->
+        <div class="neu-card p-6 flex flex-col justify-between space-y-6 border-2 border-cyan-300/60 relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-gradient-to-r from-sky-500 via-cyan-400 to-teal-300 text-[10px] font-mono font-bold text-[#04101f] tracking-wider shadow-lg">
+            EMPFOHLENES B2B-PAKET
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 text-[11px] font-mono rounded-full bg-sky-500/20 text-cyan-200 border border-cyan-400/35">UNTERNEHMEN</span>
+              <span class="text-xs font-mono text-teal-300">14 TAGE SETUP</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">KI-Implement-Werkbank</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-extrabold text-white font-mono">4.500 €</span>
+              <span class="text-xs font-mono text-slate-400">Setup + 850 €/mo SLA</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Schlüsselfertige Firmen-KI auf Ihrem eigenen EU-Server oder On-Premise – inkl. RAG-Dokumentensuche, Workflows und Team-Schulung.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-200 font-mono pt-2 border-t border-white/5">
+              <li>&#10003; Unbegrenzte interne Nutzer &amp; Rollen</li>
+              <li>&#10003; Eigene RAG-Wissensdatenbank (PDF, Docs, Wiki)</li>
+              <li>&#10003; 2 maßgeschneiderte n8n/ERP-Workflows</li>
+              <li>&#10003; Komplettes DSGVO- &amp; AVV-Dokumentationspaket</li>
+              <li>&#10003; Monatliche Pflege, Modell-Updates &amp; SLA-Support</li>
+            </ul>
+          </div>
+          <button onclick="openBookingModal('KI-Implement-Werkbank Enterprise (4.500 €)')" class="w-full py-3.5 px-4 text-xs font-mono font-bold text-[#04101f] bg-gradient-to-r from-cyan-300 via-sky-400 to-teal-300 hover:from-cyan-200 hover:to-teal-200 rounded-full shadow-[0_0_20px_rgba(56,232,255,0.4)] transition cursor-pointer">
+            Unverbindliches Angebot anfordern &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ & COMPLIANCE -->
+    <section id="faq" class="neu-card p-6 sm:p-8 space-y-5">
+      <h2 class="text-xl font-bold text-white flex items-center gap-2">
+        <span class="text-violet-400 font-mono">//</span> Häufige Fragen zu Datenschutz, Hosting &amp; Ablauf
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="neu-inset p-4 space-y-1.5">
+          <h3 class="font-bold text-white">Werden unsere Firmendaten zum KI-Training genutzt?</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Nein. Wir nutzen ausschließlich Zero-Data-Retention Enterprise-APIs in der EU (Frankfurt) oder komplett lokale Open-Weight-Modelle auf Ihrer eigenen Infrastruktur.
+          </p>
+        </div>
+        <div class="neu-inset p-4 space-y-1.5">
+          <h3 class="font-bold text-white">Wie schnell sehen wir erste Ergebnisse?</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Bereits nach dem 20-minütigen Erstgespräch erhalten Sie einen konkreten Umsetzungsplan. Die Basis-Installation der Werkbank steht innerhalb von 5–14 Werktagen.
+          </p>
+        </div>
+        <div class="neu-inset p-4 space-y-1.5">
+          <h3 class="font-bold text-white">Erhalten wir einen Auftragsverarbeitungsvertrag (AVV)?</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Ja, jedes B2B-Paket enthält einen vollständigen AVV nach Art. 28 DSGVO sowie eine technische Dokumentation für Ihren Datenschutzbeauftragten.
+          </p>
+        </div>
+        <div class="neu-inset p-4 space-y-1.5">
+          <h3 class="font-bold text-white">Können bestehende Tools (DATEV, HubSpot, Notion) angebunden werden?</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Ja, über unsere n8n- und API-Schnittstellen verbinden wir Ihre bestehende Software nahtlos mit der KI-Implement-Werkbank.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Legal Links -->
+  <footer class="border-t border-white/5 bg-[#0e0e13] py-8 px-4 sm:px-6 text-xs font-mono text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="text-white font-bold">POLYDUCK TECH</span>
+        <span>&bull; KI-Implementierung &amp; Automatisierung</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="https://github.com/SpellDevs/ki-implement-werkbank" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+        <button onclick="openLegalModal('impressum')" class="hover:text-white transition cursor-pointer">Impressum</button>
+        <button onclick="openLegalModal('datenschutz')" class="hover:text-white transition cursor-pointer">Datenschutz &amp; DSGVO</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: B2B DEMO & INQUIRY BOOKING -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel neu-card max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[10px] font-mono text-violet-300 uppercase">POLYDUCK TECH // B2B ANFRAGE</span>
+          <h3 id="booking-title" class="text-base font-bold text-white mt-0.5">B2B-Demo &amp; Erstgespräch</h3>
+        </div>
+        <button onclick="closeBookingModal()" class="text-slate-400 hover:text-white font-mono text-sm cursor-pointer">[X]</button>
+      </div>
+
+      <form onsubmit="submitBooking(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-mono text-slate-400 mb-1">IHR NAME &amp; FIRMA *</label>
+          <input id="book-name" type="text" required placeholder="Max Mustermann // Muster GmbH" class="w-full neu-inset px-3 py-2.5 text-white focus:outline-none focus:border-violet-400" />
+        </div>
+        <div>
+          <label class="block font-mono text-slate-400 mb-1">GESCHÄFTLICHE E-MAIL *</label>
+          <input id="book-email" type="email" required placeholder="m.mustermann@firma.de" class="w-full neu-inset px-3 py-2.5 text-white focus:outline-none focus:border-violet-400" />
+        </div>
+        <div>
+          <label class="block font-mono text-slate-400 mb-1">WICHTIGSTES ZIEL (OPTIONAL)</label>
+          <textarea id="book-goal" rows="2" placeholder="z. B. Interne Dokumentensuche (RAG) oder automatische Angebotserstellung..." class="w-full neu-inset px-3 py-2 text-slate-200 focus:outline-none focus:border-violet-400"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 font-mono font-bold text-white bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 rounded-full transition cursor-pointer">
+          Termin- &amp; Angebotsanfrage absenden &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DIGITAL PRODUCT CHECKOUT PREVIEW -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel neu-card max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span class="text-[10px] font-mono text-cyan-300 uppercase">INSTANT DIGITAL DELIVERY</span>
+          <h3 id="checkout-product" class="text-base font-bold text-white mt-0.5">Polyduck AI Starter Vault</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white font-mono text-sm cursor-pointer">[X]</button>
+      </div>
+
+      <div class="neu-inset p-3.5 text-xs font-mono space-y-1">
+        <div class="flex justify-between text-slate-300">
+          <span>Paket:</span>
+          <strong class="text-white">3x n8n Workflows + Mindmap Vault</strong>
+        </div>
+        <div class="flex justify-between text-slate-300">
+          <span>Gesamtpreis:</span>
+          <strong id="checkout-price" class="text-cyan-300">49 € (inkl. MwSt.)</strong>
+        </div>
+      </div>
+
+      <form onsubmit="submitCheckout(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-mono text-slate-400 mb-1">E-MAIL FÜR DOWNLOAD-LINK &amp; RECHNUNG *</label>
+          <input id="checkout-email" type="email" required placeholder="ihre@email.de" class="w-full neu-inset px-3 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
+        </div>
+        <button type="submit" class="w-full py-3 font-mono font-bold text-[#04101f] bg-cyan-400 hover:bg-cyan-300 rounded-full transition cursor-pointer">
+          Vorbestellen &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: IMPRESSUM & DATENSCHUTZ PLACEHOLDER -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel neu-card max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 id="legal-title" class="text-base font-mono font-bold text-white uppercase">Impressum</h3>
+        <button onclick="closeLegalModal()" class="text-slate-400 hover:text-white font-mono text-sm cursor-pointer">[X]</button>
+      </div>
+      <div id="legal-body" class="neu-inset p-4 text-xs text-slate-300 space-y-2 leading-relaxed max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <script>
+    let lpAudioCtx = null;
+    let demoStreamTimer = null;
+    let lastAnimatedMonthly = 12431;
+    let lastAnimatedYearly = 149175;
+
+    function playLandingSound(type = 'tap') {
+      try {
+        if (!lpAudioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return;
+          lpAudioCtx = new AudioContext();
+        }
+        if (lpAudioCtx.state === 'suspended') lpAudioCtx.resume();
+        const now = lpAudioCtx.currentTime;
+        const osc = lpAudioCtx.createOscillator();
+        const gain = lpAudioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(lpAudioCtx.destination);
+
+        if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.06);
+          osc.frequency.setValueAtTime(1046.5, now + 0.12);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.05);
+          gain.gain.setValueAtTime(0.03, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.065);
+        }
+      } catch (e) {}
+    }
+
+    const DEMO_SCENARIOS = {
+      angebot: {
+        prompt: '„Erstelle auf Basis der Kundenanfrage (Anlage A) und unserer aktuellen Preisliste 2026 einen strukturierten Angebotsentwurf für 3 Server-Racks inkl. Montage in Hamburg.“',
+        response: `✅ ANGEBOTSENTWURF GENERIERT (Dauer: 2,4 Sek.)
+• Position 1: 3x 42HE Serverschrank inkl. Klimamodul = 4.470,00 € (Quelle: Preisliste_2026.pdf, S. 4)
+• Position 2: Vor-Ort-Montage & Verkabelung (Zone Nord) = 890,00 € (Quelle: Service_Pauschalen.docx)
+• Gesamtbetrag Netto: 5.360,00 € | Lieferzeit: 5 Werktage
+
+[Bereit zur Übergabe an Ihr ERP / PDF-Export]`
+      },
+      sop: {
+        prompt: '„Wie lautet unser Freigabeprozess für neue Lieferanten über 10.000 € Auftragswert laut QM-Handbuch?“',
+        response: `✅ INTERNE RICHTLINIE GEFUNDEN (Quelle: QM_Handbuch_v4.2.pdf, Kap. 7.4)
+1. Einholung von mindestens 2 Vergleichsangeboten durch den Einkauf.
+2. Prüfung der DSGVO- & Sicherheits-Checkliste durch die IT-Leitung.
+3. Schriftliche Freigabe durch Geschäftsführung oder Prokurist vor Bestellauslösung.`
+      },
+      rechnung: {
+        prompt: '„Prüfe die hochgeladene Eingangsrechnung RE-88412 auf Pflichtangaben nach § 14 UStG und ordne das DATEV-Konto zu.“',
+        response: `✅ RECHNUNGSPRÜFUNG ABGESCHLOSSEN (n8n OCR-Pipeline)
+• Pflichtangaben (§ 14 UStG): Vollständig (Steuernummer, Leistungszeitraum & 19 % USt. korrekt).
+• Betrag: 1.190,00 € Brutto (1.000,00 € Netto + 190,00 € VSt.)
+• Vorschlag DATEV SKR03: Konto 4980 (Betriebsbedarf) | Status: Bereit für Freigabe.`
+      }
+    };
+
+    function selectDemoScenario(key, withSound = true) {
+      const data = DEMO_SCENARIOS[key];
+      if (!data) return;
+      if (withSound) playLandingSound('tap');
+
+      document.getElementById('demo-prompt').textContent = data.prompt;
+      const respEl = document.getElementById('demo-response');
+      if (demoStreamTimer) clearInterval(demoStreamTimer);
+
+      respEl.textContent = '';
+      respEl.classList.add('demo-cursor');
+      let idx = 0;
+      const fullText = data.response;
+      demoStreamTimer = setInterval(() => {
+        idx += 4;
+        respEl.textContent = fullText.slice(0, idx);
+        if (idx >= fullText.length) {
+          clearInterval(demoStreamTimer);
+          respEl.textContent = fullText;
+          respEl.classList.remove('demo-cursor');
+        }
+      }, 14);
+
+      document.querySelectorAll('.demo-tab').forEach(btn => {
+        btn.classList.remove('border-cyan-400/60', 'bg-cyan-500/5');
+      });
+      const activeBtn = document.getElementById(`demo-btn-${key}`);
+      if (activeBtn) activeBtn.classList.add('border-cyan-400/60', 'bg-cyan-500/5');
+    }
+
+    function animateCounter(el, fromVal, toVal, suffix = ' €') {
+      if (!el) return;
+      const start = performance.now();
+      const duration = 320;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const current = Math.round(fromVal + (toVal - fromVal) * ease);
+        el.textContent = `${current.toLocaleString('de-DE')}${suffix}`;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function calcB2BROI() {
+      const emp = Number(document.getElementById('roi-emp').value) || 15;
+      const hrs = Number(document.getElementById('roi-hrs').value) || 3.5;
+      const rate = Number(document.getElementById('roi-rate').value) || 55;
+
+      const monthlySave = Math.round(emp * hrs * 4.3 * rate);
+      const yearlySave = monthlySave * 12;
+
+      document.getElementById('roi-emp-val').textContent = `${emp} Mitarbeiter`;
+      document.getElementById('roi-hrs-val').textContent = `${hrs.toFixed(1).replace('.', ',')} Stunden / Woche`;
+      document.getElementById('roi-rate-val').textContent = `${rate} € / Stunde`;
+
+      animateCounter(document.getElementById('roi-monthly-save'), lastAnimatedMonthly, monthlySave, ' €');
+      animateCounter(document.getElementById('roi-yearly-save'), lastAnimatedYearly, yearlySave, ' € / Jahr');
+      lastAnimatedMonthly = monthlySave;
+      lastAnimatedYearly = yearlySave;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = `> ${msg}`;
+      box.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 4200);
+    }
+
+    function openBookingModal(topic) {
+      playLandingSound('tap');
+      document.getElementById('booking-title').textContent = topic;
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+    const CONTACT_EMAIL = 'kontakt@polyduck-tech.de'; // TODO: echte Adresse eintragen
+
+    function openMail(subject, body) {
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      playLandingSound('success');
+      const name = document.getElementById('book-name').value.trim();
+      const email = document.getElementById('book-email').value.trim();
+      const goal = document.getElementById('book-goal').value.trim();
+      const topic = document.getElementById('booking-title').textContent;
+      closeBookingModal();
+      openMail(`Anfrage: ${topic}`, `Name & Firma: ${name}\nE-Mail: ${email}\n\nZiel:\n${goal || '-'}`);
+      showToast('Dein Mailprogramm öffnet sich – bitte die vorbereitete E-Mail absenden.');
+    }
+
+    function openCheckoutModal(product, price) {
+      playLandingSound('tap');
+      document.getElementById('checkout-product').textContent = product;
+      document.getElementById('checkout-price').textContent = price;
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+    function submitCheckout(e) {
+      e.preventDefault();
+      playLandingSound('success');
+      const email = document.getElementById('checkout-email').value.trim();
+      const product = document.getElementById('checkout-product').textContent;
+      const price = document.getElementById('checkout-price').textContent;
+      closeCheckoutModal();
+      // TODO: hier später Stripe/LemonSqueezy-Checkout-URL einsetzen
+      openMail(`Vorbestellung: ${product}`, `Produkt: ${product}\nPreis: ${price}\nE-Mail für Download-Link & Rechnung: ${email}`);
+      showToast('Dein Mailprogramm öffnet sich – wir senden dir Link & Rechnung nach Zahlungseingang.');
+    }
+
+    function openLegalModal(type) {
+      playLandingSound('tap');
+      const titleEl = document.getElementById('legal-title');
+      const bodyEl = document.getElementById('legal-body');
+      if (type === 'impressum') {
+        titleEl.textContent = 'Impressum (Platzhalter)';
+        bodyEl.innerHTML = `
+          <p><strong>Angaben gemäß § 5 DDG:</strong></p>
+          <p>Polyduck Tech<br/>[Dein Vor- und Nachname / Unternehmensname]<br/>[Straße &amp; Hausnummer]<br/>[PLZ Ort, Deutschland]</p>
+          <p><strong>Kontakt:</strong><br/>E-Mail: kontakt@polyduck-tech.de<br/>Web: github.com/SpellDevs/ki-implement-werkbank</p>
+          <p class="text-amber-300">Hinweis: Bitte vor Live-Schaltung mit deinen echten Gewerbedaten &amp; Steuernummer/USt-IdNr. ausfüllen.</p>
+        `;
+      } else {
+        titleEl.textContent = 'Datenschutz & DSGVO-Hinweise';
+        bodyEl.innerHTML = `
+          <p><strong>1. Datenverarbeitung auf dieser Website:</strong><br/>Wir verarbeiten Kontakt- und Anfragedaten ausschließlich gemäß Art. 6 Abs. 1 lit. b DSGVO zur Bearbeitung Ihrer B2B-Anfrage.</p>
+          <p><strong>2. KI-Implement-Werkbank &amp; AVV:</strong><br/>Für Unternehmenskunden erfolgt der Betrieb auf Servern in Deutschland/EU oder On-Premise. Ein Auftragsverarbeitungsvertrag (AVV nach Art. 28 DSGVO) wird vor Projektstart abgeschlossen.</p>
+        `;
+      }
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('main > section');
+      sections.forEach((sec, i) => {
+        if (i === 0) return;
+        sec.classList.add('reveal-section');
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      sections.forEach((sec, i) => {
+        if (i > 0) observer.observe(sec);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      selectDemoScenario('angebot', false);
+      calcB2BROI();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
